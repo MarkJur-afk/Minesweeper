@@ -1,0 +1,55 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Minesweeper.MainPage">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="12" Spacing="10">
+
+            <Picker x:Name="ThemePicker" Title="Vali teema"/>
+
+            <Entry x:Name="PlayerNameEntry"
+                   Placeholder="Sinu nimi"
+                   Style="{DynamicResource GlobalLabelStyle}"/>
+
+            <HorizontalStackLayout Spacing="8" HorizontalOptions="Center">
+
+                <Button x:Name="NewGameButton"
+                        Text="▶ Uus mäng"
+                        Clicked="OnNewGameClicked"
+                        Style="{DynamicResource GlobalButtonStyle}"/>
+
+                <Button x:Name="FlagModeButton"
+                        Text="🚩 Lipp: OFF"
+                        Clicked="OnFlagModeClicked"
+                        Style="{DynamicResource GlobalButtonStyle}"/>
+
+                <Label x:Name="MineLabel"
+                       Text="💣 10"
+                       FontSize="18"
+                       VerticalOptions="Center"
+                       Style="{DynamicResource GlobalLabelStyle}"/>
+
+                <Label x:Name="TimerLabel"
+                       Text="⏱ 0s"
+                       FontSize="18"
+                       VerticalOptions="Center"
+                       Style="{DynamicResource GlobalLabelStyle}"/>
+
+            </HorizontalStackLayout>
+
+            <Label x:Name="StatusLabel"
+                   Text="Vajuta 'Uus mäng', et alustada!"
+                   HorizontalOptions="Center"
+                   FontSize="14"
+                   Style="{DynamicResource GlobalLabelStyle}"/>
+
+            <Grid x:Name="BoardGrid"
+                  HorizontalOptions="Center"
+                  ColumnSpacing="2"
+                  RowSpacing="2"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
